@@ -45,7 +45,9 @@ When performing scans on a large network or in environments with limited network
 ### More Used and Practical Examples:
 
 sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
+
 sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
+
 sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
 
 ## More:
