@@ -50,7 +50,7 @@ sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
 
 sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
 
-## More:
+## Note:
 For documentations it's recommended to use XML format and transform it to html.
 xsltproc target.xml -o target.html
 
