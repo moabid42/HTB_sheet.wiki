@@ -50,6 +50,18 @@ sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
 
 sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
 
+## Firewall and IDS/IPS Evasion:
+****SYN-scan:**** sudo nmap 10.129.2.28 -p 21,22,25 -sS -Pn -n --disable-arp-ping --packet-trace
+
+****ACK-Scan****  sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace
+
+****Decoys****    sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5
+
+****FW-rules****  sudo nmap 10.129.2.28 -n -Pn -p445 -O
+
+****Diff-IP****   sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0
+
+
 ## Note:
 For documentations it's recommended to use XML format and transform it to html.
 xsltproc target.xml -o target.html
