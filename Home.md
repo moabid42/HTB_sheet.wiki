@@ -1,4 +1,23 @@
 ## Nmap Discovery :
+Nmap is a powerful tool that can be used for host discovery on a network. Host discovery is the process of determining which systems are currently online on a network. This is important when conducting a penetration test, as it allows you to identify which systems you can interact with.
+
+Nmap provides several options for host discovery, including using ICMP echo requests, which are the most effective method. When using this method, Nmap sends an ICMP echo request packet to the target system and waits for a response. If a response is received, the system is considered to be online.
+
+Another method of host discovery is to scan a network range. This can be done by specifying the network range in CIDR notation, such as 10.129.2.0/24. The command for this would be: sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5 This command will scan the entire range and output the results to a file named 'tnet'.
+
+It's also possible to scan an IP list. This can be useful if you have a predefined list of IP addresses that you want to scan. For example, if you have a list of IP addresses in a file named 'hosts.lst', the command would be: sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5
+
+If you want to scan multiple IP addresses, you can specify them directly in the command, for example: sudo nmap -sn -oA tnet 10.129.2.18 10.129.2.19 10.129.2.20| grep for | cut -d" " -f5
+
+Alternatively, you can specify a range of IP addresses in a single octet, such as sudo nmap -sn -oA tnet 10.129.2.18-20| grep for | cut -d" " -f5
+
+Lastly, you can also scan a single IP address, for example sudo nmap 10.129.2.18 -sn -oA host This command will scan the single IP address and output the results to a file named 'host'.
+
+It's important to note that some hosts may be configured to ignore ICMP echo requests, in this case the host will be considered inactive. To bypass this issue, you can use other techniques like using the option -Pn to disable host discovery with ICMP echo request, or use the option -sS to perform a SYN scan which is less detectable.
+
+It's also recommended to store every single scan for later comparison, documentation, and reporting.
+### More Used and Practical Examples:
+
 sudo nmap 10.129.2.28 --top-ports=10 
 
 sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping
