@@ -16,6 +16,8 @@ sudo nmap -sV -p-65000 -n 10.129.192.47
 
 ### You can specify the output using : _-oA target_
 
+## For documentations it's recommended to use XML format and transform it to html.
+xsltproc target.xml -o target.html
 
 ## For more insides visit the nmap manual :
 https://nmap.org/book/host-discovery-strategies.html
