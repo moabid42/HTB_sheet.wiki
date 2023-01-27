@@ -12,5 +12,10 @@ sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 137 --reas
 sudo nmap 10.129.2.28 -Pn -n --disable-arp-ping --packet-trace -p 445 --reason  -sV
 
 
+sudo nmap -sV -p-65000 -n 10.129.192.47
+
+# You can specify the output using : _-oA target_
+
+
 ## For more insides visit the nmap manual :
 https://nmap.org/book/host-discovery-strategies.html
