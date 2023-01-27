@@ -1,4 +1,5 @@
-## Nmap Discovery :
+# Nmap Discovery :
+## General :
 Nmap is a powerful tool that can be used for host discovery on a network. Host discovery is the process of determining which systems are currently online on a network. This is important when conducting a penetration test, as it allows you to identify which systems you can interact with.
 
 Nmap provides several options for host discovery, including using ICMP echo requests, which are the most effective method. When using this method, Nmap sends an ICMP echo request packet to the target system and waits for a response. If a response is received, the system is considered to be online.
@@ -33,10 +34,24 @@ sudo nmap 10.129.2.28 -Pn -n --disable-arp-ping --packet-trace -p 445 --reason  
 
 sudo nmap -sV -p-65000 -n 10.129.192.47
 
-### You can specify the output using : _-oA target_
+### You can specify the output using : 
 
-## For documentations it's recommended to use XML format and transform it to html.
+_-oA target_
+
+## Performance:
+
+When performing scans on a large network or in environments with limited network bandwidth, the performance of the scan can have a significant impact on the outcome. There are various options available in Nmap that allow you to control the speed and frequency of the scan, such as the -T option for specifying the scan intensity (1-5), --min-parallelism for determining the number of packets sent simultaneously, and --max-rtt-timeout for setting timeouts on test packets. Additionally, options like --min-rate and --max-retries can be used to control the number of packets sent and retries for scanned ports. However, it's important to note that using these options to optimize scan performance may also result in missing some information or false negatives.
+
+### More Used and Practical Examples:
+
+sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
+sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
+sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
+
+## More:
+For documentations it's recommended to use XML format and transform it to html.
 xsltproc target.xml -o target.html
 
 ## For more insides visit the nmap manual :
 https://nmap.org/book/host-discovery-strategies.html
+https://nmap.org/book/man-performance.html
