@@ -68,4 +68,5 @@ xsltproc target.xml -o target.html
 
 ## For more insides visit the nmap manual :
 https://nmap.org/book/host-discovery-strategies.html
+
 https://nmap.org/book/man-performance.html
