@@ -71,7 +71,19 @@ Or you can use decoy and proxies like (hidemyass proxy)
 
 **sudo nmap -D HIDDEN_IP IP**
 
-or you can use **--proxies** to obscure your IP address using proxies.
+or
+
+**sudo nmap -proxies proxy_server IP**
+
+### **Note**
+
+For absolute stealth scanning it is recommended to lower the time frame between each request using the following:
+
+**sudo nmap -T0-5**
+
+While 0 is the slowest and 5 is the insane scan which is mostly used only in white box testing.
+
+
 
 
 ## Note:
