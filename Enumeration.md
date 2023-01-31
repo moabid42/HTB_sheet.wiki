@@ -61,6 +61,18 @@ sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
 
 ****Diff-IP :****   sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0
 
+For stealth enumeration you can use :
+
+sudo nmap -f -sS IP -p-
+
+-f stands for fragmentation.
+
+Or you can use decoy and proxies like (hidemyass proxy)
+
+sudo nmap -D HIDDEN_IP IP
+
+or you can use --proxies to obscure your IP address using proxies.
+
 
 ## Note:
 For documentations it's recommended to use XML format and transform it to HTML.
