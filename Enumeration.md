@@ -19,11 +19,11 @@ It's important to note that some hosts may be configured to ignore ICMP echo req
 It's also recommended to store every single scan for later comparison, documentation, and reporting.
 ### More Used and Practical Examples:
 
-_**sudo nmap 10.129.2.28 --top-ports=10 **_
+_**sudo nmap 10.129.2.28 --top-ports=10**_
 
 _**sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping**_
 
-_**sudo nmap 10.129.2.28 -p 443 --packet-trace --disable-arp-ping -Pn -n --reason -sT **_
+_**sudo nmap 10.129.2.28 -p 443 --packet-trace --disable-arp-ping -Pn -n --reason -sT**_
 
 _**sudo nmap 10.129.2.28 -F -sU**_
 
