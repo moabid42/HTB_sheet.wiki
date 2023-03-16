@@ -86,7 +86,7 @@ While 0 is the slowest and 5 is the insane scan which is mostly used only in whi
 
 
 ## Note:
-For documentations it's recommended to use XML format and transform it to HTML.
+For documentations and report writing, it's recommended to use XML format and transform it to HTML.
 
 xsltproc target.xml -o target.html
 
